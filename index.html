@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Biblioteca Amestris</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1A1208;
+  --parchment:#F5EDD8;
+  --parchment-dark:#EBD9B4;
+  --terra:#8B3A1F;
+  --terra-light:#C4542A;
+  --gold:#C49A2A;
+  --gold-light:#E8C060;
+  --sage:#4A6741;
+  --cream:#FDFAF3;
+  --text-muted:#6B5A3A;
+  --border-warm:rgba(139,58,31,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  cursor:none;
+  overflow-x:hidden;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--terra);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.25s,height 0.25s,background 0.2s;
+  mix-blend-mode:multiply;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid var(--terra);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.18s ease,width 0.3s,height 0.3s,opacity 0.3s;
+  opacity:0.5;
+}
+body:hover .cursor{opacity:1;}
+
+/* GRAIN OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1000;opacity:0.35;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 3rem;
+  background:rgba(253,250,243,0.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border-warm);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;
+  color:var(--terra);letter-spacing:0.02em;
+  text-decoration:none;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.nav-logo span{font-style:italic;color:var(--gold);}
+.nav-links{display:flex;gap:2.2rem;align-items:center;}
+.nav-links a{
+  text-decoration:none;font-size:0.82rem;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--text-muted);font-weight:400;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--terra);}
+.lang-btn{
+  background:none;border:1px solid var(--border-warm);
+  color:var(--text-muted);border-radius:3px;
+  padding:0.28rem 0.7rem;font-size:0.75rem;letter-spacing:0.1em;
+  font-family:'Outfit',sans-serif;cursor:none;
+  transition:all 0.2s;text-transform:uppercase;
+}
+.lang-btn:hover{border-color:var(--terra);color:var(--terra);}
+.nav-cta{
+  background:var(--terra);color:var(--parchment)!important;
+  padding:0.45rem 1.2rem!important;border-radius:3px;
+  letter-spacing:0.08em!important;
+  transition:background 0.2s!important;
+}
+.nav-cta:hover{background:var(--terra-light)!important;color:white!important;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:8rem 0 4rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 65% 50%, rgba(139,58,31,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(196,154,42,0.09) 0%, transparent 60%);
+}
+.hero-left{
+  padding:0 3rem 0 6rem;
+  position:relative;z-index:2;
+  animation:fadeUp 1s ease both;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:0.8rem;
+  margin-bottom:1.8rem;
+}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--gold);}
+.hero-eyebrow span{
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,6vw,5.5rem);
+  line-height:1.02;
+  color:var(--ink);
+  margin-bottom:1.4rem;
+  font-weight:600;
+}
+.hero h1 em{color:var(--terra);font-style:italic;}
+.hero-sub{
+  font-size:1rem;color:var(--text-muted);line-height:1.8;
+  max-width:440px;font-weight:300;
+  margin-bottom:2.8rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.btn-primary{
+  background:var(--terra);color:var(--parchment);
+  border:none;border-radius:3px;
+  padding:0.9rem 2rem;font-size:0.88rem;
+  font-family:'Outfit',sans-serif;font-weight:500;
+  letter-spacing:0.06em;cursor:none;
+  text-decoration:none;display:inline-block;
+  transition:background 0.2s,transform 0.15s;
+}
+.btn-primary:hover{background:var(--terra-light);transform:translateY(-1px);}
+.btn-ghost{
+  background:none;color:var(--terra);
+  border:1px solid var(--terra);border-radius:3px;
+  padding:0.9rem 2rem;font-size:0.88rem;
+  font-family:'Outfit',sans-serif;font-weight:400;
+  letter-spacing:0.06em;cursor:none;
+  text-decoration:none;display:inline-block;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{background:var(--terra);color:var(--parchment);}
+
+.hero-right{
+  position:relative;z-index:2;
+  padding:0 4rem 0 2rem;
+  animation:fadeUp 1s 0.2s ease both;
+}
+.hero-book-stack{
+  position:relative;
+  height:480px;
+  display:flex;align-items:center;justify-content:center;
+}
+.book{
+  position:absolute;
+  border-radius:3px 8px 8px 3px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.12), 8px 8px 20px rgba(0,0,0,0.1);
+}
+.book-1{width:160px;height:220px;background:var(--terra);transform:rotate(-8deg) translate(-60px,20px);top:80px;}
+.book-2{width:145px;height:200px;background:var(--ink);transform:rotate(4deg) translate(50px,0px);top:100px;}
+.book-3{width:170px;height:240px;background:var(--gold);transform:rotate(-2deg) translate(-10px,-20px);top:70px;}
+.book-4{width:130px;height:180px;background:var(--sage);transform:rotate(10deg) translate(80px,40px);top:120px;}
+.book-spine{position:absolute;left:0;top:0;bottom:0;width:16px;background:rgba(0,0,0,0.2);border-radius:3px 0 0 3px;}
+.hero-quote{
+  position:absolute;bottom:2rem;right:0;
+  max-width:260px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-style:italic;
+  color:var(--text-muted);line-height:1.6;
+  border-left:2px solid var(--gold);
+  padding-left:1rem;
+}
+
+/* MARQUEE */
+.marquee-strip{
+  background:var(--terra);
+  padding:0.85rem 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.marquee-inner{
+  display:inline-block;
+  animation:marquee 22s linear infinite;
+}
+.marquee-inner span{
+  font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--parchment);font-weight:400;
+  margin:0 2.5rem;opacity:0.85;
+}
+.marquee-inner .dot{color:var(--gold-light);opacity:1;}
+
+/* NUMBERS */
+.numbers{
+  background:var(--ink);
+  padding:5rem 6rem;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.number-item{
+  text-align:center;padding:0 2rem;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.number-item:last-child{border-right:none;}
+.number-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;font-weight:600;
+  color:var(--gold-light);line-height:1;
+  margin-bottom:0.5rem;
+}
+.number-label{
+  font-size:0.78rem;letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.45);
+}
+
+/* SECTION SHARED */
+section{padding:6rem 6rem;}
+.s-label{
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+  display:flex;align-items:center;gap:0.7rem;
+  margin-bottom:0.8rem;
+}
+.s-label::before{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+.s-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1.1;color:var(--ink);
+  margin-bottom:1.2rem;font-weight:600;
+}
+.s-title em{color:var(--terra);font-style:italic;}
+.s-body{
+  font-size:0.97rem;color:var(--text-muted);
+  line-height:1.85;font-weight:300;
+  max-width:520px;
+}
+
+/* MISSION */
+#mission{background:var(--parchment);}
+.mission-grid{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:6rem;align-items:center;margin-top:3.5rem;
+}
+.mission-visual{
+  position:relative;
+  height:420px;
+}
+.mv-block{
+  position:absolute;border-radius:4px;
+}
+.mv-1{
+  width:75%;height:75%;top:0;left:0;
+  background:var(--terra);
+  display:flex;align-items:center;justify-content:center;
+}
+.mv-1-inner{
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;color:rgba(255,255,255,0.15);
+  font-style:italic;
+}
+.mv-2{
+  width:55%;height:50%;bottom:0;right:0;
+  background:var(--ink);
+  border:4px solid var(--cream);
+}
+.mv-3{
+  width:30%;height:30%;bottom:20%;left:60%;
+  background:var(--gold);
+  border:4px solid var(--cream);
+}
+.mission-pillars{margin-top:2rem;display:flex;flex-direction:column;gap:1.2rem;}
+.pillar{
+  display:flex;gap:1.2rem;align-items:flex-start;
+  padding:1.1rem 1.3rem;
+  border:1px solid var(--border-warm);
+  border-radius:4px;
+  background:rgba(255,255,255,0.5);
+  transition:background 0.2s,transform 0.2s;
+}
+.pillar:hover{background:white;transform:translateX(4px);}
+.pillar-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;color:var(--terra);
+  opacity:0.4;flex-shrink:0;line-height:1;margin-top:0.1rem;
+}
+.pillar-title{font-size:0.9rem;font-weight:500;color:var(--ink);margin-bottom:0.25rem;}
+.pillar-body{font-size:0.82rem;color:var(--text-muted);line-height:1.6;}
+
+/* UPDATES */
+#updates{background:var(--cream);}
+.updates-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;}
+.updates-grid{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr;
+  gap:1.5rem;
+}
+.update-card{
+  border:1px solid var(--border-warm);
+  border-radius:4px;
+  overflow:hidden;
+  background:white;
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.update-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(139,58,31,0.1);}
+.update-card.featured{background:var(--ink);}
+.update-img{
+  height:180px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;font-style:italic;
+  letter-spacing:-0.02em;
+}
+.update-img.terra{background:var(--terra);color:rgba(255,255,255,0.2);}
+.update-img.gold{background:var(--parchment-dark);color:rgba(139,58,31,0.25);}
+.update-img.sage{background:var(--sage);color:rgba(255,255,255,0.2);}
+.featured .update-img{height:240px;}
+.update-body-wrap{padding:1.4rem 1.5rem;}
+.update-meta{
+  display:flex;gap:0.6rem;align-items:center;
+  margin-bottom:0.8rem;
+}
+.update-tag{
+  font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+  background:var(--parchment);color:var(--terra);
+  padding:0.2rem 0.6rem;border-radius:2px;font-weight:500;
+}
+.featured .update-tag{background:rgba(255,255,255,0.1);color:var(--gold-light);}
+.update-date{font-size:0.75rem;color:var(--text-muted);}
+.featured .update-date{color:rgba(255,255,255,0.35);}
+.update-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;line-height:1.3;
+  color:var(--ink);margin-bottom:0.6rem;font-weight:600;
+}
+.featured .update-title{color:white;font-size:1.5rem;}
+.update-excerpt{font-size:0.83rem;color:var(--text-muted);line-height:1.65;}
+.featured .update-excerpt{color:rgba(255,255,255,0.5);}
+
+/* DONATE */
+#donate{
+  background:var(--parchment);
+  position:relative;overflow:hidden;
+}
+#donate::before{
+  content:'AMESTRIS';
+  position:absolute;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18vw;font-weight:700;font-style:italic;
+  color:rgba(139,58,31,0.05);
+  bottom:-3vw;right:-2vw;
+  line-height:1;pointer-events:none;white-space:nowrap;
+  letter-spacing:-0.03em;
+}
+.donate-inner{position:relative;z-index:2;}
+.donate-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;margin-top:3.5rem;align-items:start;
+}
+.donate-left p{
+  font-size:1rem;color:var(--text-muted);
+  line-height:1.85;font-weight:300;margin-bottom:2rem;
+}
+.impact-list{list-style:none;display:flex;flex-direction:column;gap:0.9rem;}
+.impact-list li{
+  display:flex;gap:1rem;align-items:center;
+  font-size:0.88rem;color:var(--text-muted);
+}
+.impact-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--terra);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:0.9rem;
+}
+.donate-right{
+  background:white;border-radius:6px;
+  padding:2.2rem;
+  border:1px solid var(--border-warm);
+}
+.donate-right h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;color:var(--ink);margin-bottom:1.5rem;
+  font-weight:600;
+}
+.amounts{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.amt-btn{
+  background:none;border:1px solid var(--border-warm);
+  color:var(--text-muted);border-radius:3px;
+  padding:0.6rem 1.1rem;font-size:0.88rem;
+  font-family:'Outfit',sans-serif;font-weight:400;cursor:none;
+  transition:all 0.2s;
+}
+.amt-btn:hover,.amt-btn.active{
+  background:var(--terra);color:white;border-color:var(--terra);
+}
+.donate-custom-row{
+  display:flex;gap:0.8rem;margin-bottom:1.4rem;align-items:center;
+}
+.custom-label{font-size:0.8rem;color:var(--text-muted);white-space:nowrap;}
+.custom-input{
+  flex:1;border:1px solid var(--border-warm);border-radius:3px;
+  padding:0.6rem 0.9rem;font-size:0.88rem;
+  font-family:'Outfit',sans-serif;color:var(--ink);
+  background:var(--cream);
+  transition:border-color 0.2s;
+}
+.custom-input:focus{outline:none;border-color:var(--terra);}
+.payment-note{
+  font-size:0.75rem;color:var(--text-muted);
+  margin-top:1rem;text-align:center;
+  opacity:0.7;
+}
+.methods{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.7rem;}
+.method{
+  font-size:0.72rem;letter-spacing:0.06em;
+  background:var(--parchment);color:var(--text-muted);
+  border-radius:2px;padding:0.25rem 0.6rem;
+}
+
+/* CONTACT */
+#contact{background:var(--cream);}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;margin-top:3.5rem;
+}
+.contact-detail-item{
+  display:flex;gap:1rem;align-items:flex-start;
+  margin-bottom:1.4rem;
+}
+.contact-icon{
+  width:38px;height:38px;
+  border:1px solid var(--border-warm);
+  border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:1rem;
+  background:white;
+}
+.contact-icon-label{
+  font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:0.2rem;
+}
+.contact-icon-val{font-size:0.9rem;color:var(--ink);}
+.cf{display:flex;flex-direction:column;gap:0.9rem;}
+.cf input,.cf textarea,.cf select{
+  border:1px solid var(--border-warm);border-radius:3px;
+  padding:0.8rem 1rem;font-size:0.88rem;
+  font-family:'Outfit',sans-serif;
+  color:var(--ink);background:white;
+  transition:border-color 0.2s;
+  appearance:none;
+}
+.cf input:focus,.cf textarea:focus,.cf select:focus{
+  outline:none;border-color:var(--terra);
+}
+.cf textarea{resize:vertical;min-height:120px;}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+
+/* FOOTER */
+footer{
+  background:var(--ink);
+  padding:3.5rem 6rem 2rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:4rem;margin-bottom:3rem;
+  padding-bottom:2.5rem;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;color:var(--parchment);font-weight:600;
+  margin-bottom:0.8rem;
+}
+.footer-brand em{color:var(--gold-light);font-style:italic;}
+.footer-tagline{font-size:0.82rem;color:rgba(255,255,255,0.35);line-height:1.7;max-width:280px;}
+.footer-col-title{
+  font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:1rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-links a{
+  text-decoration:none;font-size:0.83rem;color:rgba(255,255,255,0.45);
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--gold-light);}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  font-size:0.75rem;color:rgba(255,255,255,0.2);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes marquee{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* ── ABOUT ── */
+#about{background:var(--ink);padding:6rem 6rem;position:relative;overflow:hidden;}
+#about::before{content:'AMESTRIS';position:absolute;left:-1rem;bottom:-3rem;font-family:'Cormorant Garamond',serif;font-size:18vw;font-weight:700;font-style:italic;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;letter-spacing:-.03em;white-space:nowrap;}
+#about .s-label{color:rgba(196,154,42,.7);}
+#about .s-label::before{background:rgba(196,154,42,.7);}
+#about .s-title{color:white;}
+#about .s-title em{color:var(--gold-light);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3.5rem;position:relative;z-index:2;}
+.about-story p{font-size:.97rem;color:rgba(255,255,255,.5);line-height:1.9;font-weight:300;margin-bottom:1.1rem;}
+.about-story p:last-child{margin-bottom:0;}
+.about-story strong{color:rgba(255,255,255,.85);font-weight:500;}
+.about-right{display:flex;flex-direction:column;gap:1.5rem;}
+.about-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.about-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:1.4rem 1.6rem;}
+.about-stat-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--gold-light);font-weight:600;line-height:1;margin-bottom:.3rem;}
+.about-stat-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.about-values{display:flex;flex-direction:column;gap:.8rem;}
+.about-value{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.2rem;border:1px solid rgba(255,255,255,.07);border-radius:4px;transition:border-color .2s,background .2s;}
+.about-value:hover{border-color:rgba(196,154,42,.3);background:rgba(255,255,255,.03);}
+.about-value-icon{width:32px;height:32px;border-radius:50%;background:rgba(196,154,42,.15);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:.1rem;}
+.about-value-title{font-size:.88rem;font-weight:500;color:rgba(255,255,255,.8);margin-bottom:.2rem;}
+.about-value-body{font-size:.8rem;color:rgba(255,255,255,.35);line-height:1.6;}
+.about-team-strip{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:1.4rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.8rem;}
+.about-team-text{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.6;}
+.about-team-text strong{display:block;font-size:.95rem;color:rgba(255,255,255,.8);font-weight:500;margin-bottom:.3rem;}
+.about-avatars{display:flex;flex-shrink:0;}
+.avatar{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:500;margin-left:-10px;font-family:'Cormorant Garamond',serif;}
+.avatar:first-child{margin-left:0;}
+.av-1{background:var(--terra);color:rgba(255,255,255,.7);}
+.av-2{background:var(--gold);color:rgba(0,0,0,.5);}
+.av-3{background:var(--sage);color:rgba(255,255,255,.7);}
+.av-4{background:#4A3A8B;color:rgba(255,255,255,.7);}
+ 
+/* ── INSTAGRAM ── */
+#instagram{background:var(--cream);padding:6rem 6rem;}
+.ig-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;}
+.ig-handle{display:flex;align-items:center;gap:.8rem;text-decoration:none;margin-top:.6rem;}
+.ig-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;}
+.ig-name{font-size:.95rem;font-weight:500;color:var(--ink);}
+.ig-sub{font-size:.78rem;color:var(--text-muted);margin-top:.1rem;}
+.ig-follow-btn{display:inline-flex;align-items:center;background:var(--terra);color:var(--parchment);border:none;border-radius:3px;padding:.65rem 1.4rem;font-size:.82rem;font-family:'Outfit',sans-serif;font-weight:500;letter-spacing:.06em;cursor:none;text-decoration:none;transition:background .2s;white-space:nowrap;}
+.ig-follow-btn:hover{background:var(--terra-light);}
+.ig-carousel{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.5rem;cursor:grab;}
+.ig-carousel::-webkit-scrollbar{display:none;}
+.ig-carousel.grabbing{cursor:grabbing;}
+.ig-post{flex:0 0 260px;scroll-snap-align:start;border:1px solid var(--border-warm);border-radius:6px;overflow:hidden;background:white;transition:transform .25s,box-shadow .25s;}
+.ig-post:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(139,58,31,.1);}
+.ig-post-img{height:260px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:5rem;font-style:italic;position:relative;overflow:hidden;}
+.ig-post-img.c1{background:var(--terra);color:rgba(255,255,255,.15);}
+.ig-post-img.c2{background:var(--ink);color:rgba(255,255,255,.1);}
+.ig-post-img.c3{background:var(--parchment-dark);color:rgba(139,58,31,.25);}
+.ig-post-img.c4{background:var(--sage);color:rgba(255,255,255,.2);}
+.ig-post-img.c5{background:#6B2D12;color:rgba(255,255,255,.12);}
+.ig-post-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .25s;display:flex;align-items:center;justify-content:center;}
+.ig-post:hover .ig-post-overlay{background:rgba(0,0,0,.25);}
+.ig-post-overlay span{opacity:0;color:white;font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:opacity .25s;}
+.ig-post:hover .ig-post-overlay span{opacity:1;}
+.ig-post-body{padding:1rem 1.1rem;}
+.ig-post-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;}
+.ig-post-likes{font-size:.75rem;color:var(--text-muted);}
+.ig-post-date{font-size:.72rem;color:var(--text-muted);opacity:.6;}
+.ig-post-caption{font-size:.82rem;color:var(--ink);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ig-post-tags{margin-top:.5rem;font-size:.72rem;color:var(--terra);opacity:.7;}
+.ig-controls{display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;}
+.ig-dots{display:flex;gap:.5rem;}
+.ig-dot{width:6px;height:6px;border-radius:50%;background:var(--border-warm);transition:background .2s,width .2s;border:none;cursor:none;padding:0;}
+.ig-dot.active{background:var(--terra);width:18px;border-radius:3px;}
+.ig-arrows{display:flex;gap:.6rem;}
+.ig-arrow{width:36px;height:36px;border:1px solid var(--border-warm);border-radius:3px;background:none;cursor:none;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--text-muted);transition:all .2s;}
+.ig-arrow:hover{border-color:var(--terra);color:var(--terra);}
+.ig-live-note{font-size:.75rem;color:var(--text-muted);opacity:.6;display:flex;align-items:center;gap:.4rem;}
+.ig-live-dot{width:6px;height:6px;border-radius:50%;background:#f09433;flex-shrink:0;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;}
+  .hero-left{padding:0;}
+  .hero-right{display:none;}
+  .numbers{grid-template-columns:1fr 1fr;padding:3rem 1.5rem;gap:2rem;}
+  .number-item{border-right:none;}
+  section{padding:4rem 1.5rem;}
+  .mission-grid,.donate-grid,.contact-grid,.footer-top{grid-template-columns:1fr;gap:2.5rem;}
+  .mission-visual{height:260px;}
+  .updates-grid{grid-template-columns:1fr;}
+  footer{padding:2.5rem 1.5rem 1.5rem;}
+  .footer-bottom{flex-direction:column;gap:0.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Iniciativa <span> Amestris </span></a>
+  <div class="nav-links">
+    <a href="#mission" data-es="Misión" data-en="Mission">Misión</a>
+    <a href="#about" data-es="Nosotros" data-en="About">Nosotros</a>
+    <a href="#instagram" data-es="Noticias" data-en="News">Noticias</a>
+    <a href="#donate" data-es="Donar" data-en="Donate">Donar</a>
+    <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    <a href="#donate" class="nav-cta" data-es="Apóyanos" data-en="Support us">Apóyanos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span data-es="Iniciativa Amestris · Biblioteca Comunitaria" data-en="Initiative Amestris · Community Library">Iniciativa Amestris · Biblioteca Comunitaria</span>
+    </div>
+    <h1 data-es="Porque el <em>acceso</em><br>no depende de la <em>distancia</em>" data-en="Because <em>access</em><br>doesn't depend on <em>distance</em>">Porque el <em>acceso</em><br>no depende de la <em>distancia</em></h1>
+    <p class="hero-sub" data-es="Amestris nace con una idea simple: el acceso a la educación no es un privilegio. Somos una biblioteca comunitaria construida para y por la comunidad. Un espacio donde el conocimiento, la cultura y el sueño andino se encuentran en cada página." data-en="Born from a simple idea: access to education is not a privilege. We are a community library built for and by the community. A space where knowledge, culture, and Andean dreams meet on every page.">Amestris nace de una simple idea: el acceso a la educación no es un privilegio. Somos una biblioteca comunitaria construida para y por la comunidad. Un espacio donde el conocimiento, la cultura y el sueño andino se encuentran en cada página.</p>
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary" data-es="Construye con nosotros" data-en="Build with us">Construye con nosotros</a>
+      <a href="#mission" class="btn-ghost" data-es="Nuestra visión" data-en="Our vision">Nuestra visión</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-book-stack">
+      <div class="book book-1"><div class="book-spine"></div></div>
+      <div class="book book-2"><div class="book-spine"></div></div>
+      <div class="book book-3"><div class="book-spine"></div></div>
+      <div class="book book-4"><div class="book-spine"></div></div>
+    </div>
+    <blockquote class="hero-quote" data-es="&ldquo;Una biblioteca en medio de una comunidad es una semilla de posibilidades.&rdquo;" data-en="&ldquo;A library in the heart of a community is a seed of infinite possibilities.&rdquo;">&ldquo;Una biblioteca en medio de una comunidad es una semilla de posibilidades.&rdquo;</blockquote>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <span data-es="Biblioteca Comunitaria" data-en="Community Library">Biblioteca Comunitaria</span><span class="dot">✦</span>
+    <span data-es="Amestris · Perú" data-en="Amestris · Peru">Amestris · Perú</span><span class="dot">✦</span>
+    <span data-es="Conocimiento para todos" data-en="Knowledge for all">Conocimiento para todos</span><span class="dot">✦</span>
+    <span data-es="Un mejor mañana inicia hoy" data-en="A better tomorrow starts today">Un mejor mañana inicia hoy</span><span class="dot">✦</span>
+    <span data-es="Construcción de bibliotecas" data-en="Building libraries">Construcción de bibliotecas</span><span class="dot">✦</span>
+    <span data-es="Biblioteca Comunitaria" data-en="Community Library">Biblioteca Comunitaria</span><span class="dot">✦</span>
+    <span data-es="Educación sin fronteras" data-en="Education without borders">Educación sin fronteras</span><span class="dot">✦</span>
+    <span data-es="Apoya desde la distancia" data-en="Support from a distance">Apoya desde la distancia</span><span class="dot">✦</span>
+    <span data-es="Amestris · Perú" data-en="Amestris · Peru">Amestris · Perú</span><span class="dot">✦</span>
+    <span data-es="Conocimiento para todos" data-en="Knowledge for all">Conocimiento para todos</span><span class="dot">✦</span>
+    <span data-es="Un mejor mañana inicia hoy" data-en="A better tomorrow starts today">Un mejor mañana inicia hoy</span><span class="dot">✦</span>
+    <span data-es="Construcción de bibliotecas" data-en="Building libraries">Construcción de bibliotecas</span><span class="dot">✦</span>
+    <span data-es="Educación sin fronteras" data-en="Education without borders">Educación sin fronteras</span><span class="dot">✦</span>
+    <span data-es="Apoya desde la distancia" data-en="Support from a distance">Apoya desde la distancia</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div class="numbers">
+  <div class="number-item">
+    <div class="number-val">500+</div>
+    <div class="number-label" data-es="Libros proyectados" data-en="Books projected">Libros proyectados</div>
+  </div>
+  <div class="number-item">
+    <div class="number-val">100+</div>
+    <div class="number-label" data-es="Familias beneficiarias" data-en="Beneficiary families">Familias beneficiarias</div>
+  </div>
+  <div class="number-item">
+    <div class="number-val">1</div>
+    <div class="number-label" data-es="Comunidad transformada" data-en="Community transformed">Comunidad transformada</div>
+  </div>
+  <div class="number-item">
+    <div class="number-val">∞</div>
+    <div class="number-label" data-es="Historias por escribir" data-en="Stories yet to be written">Historias por escribir</div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="mission-grid">
+    <div class="mission-visual">
+      <div class="mv-block mv-1"><div class="mv-1-inner">A</div></div>
+      <div class="mv-block mv-2"></div>
+      <div class="mv-block mv-3"></div>
+    </div>
+    <div>
+      <div class="s-label" data-es="Por qué Amestris" data-en="Why Amestris">Por qué Amestris</div>
+      <h2 class="s-title" data-es="El derecho a <em>leer</em> no debería depender de la distancia" data-en="The right to <em>read</em> shouldn't depend on your address">El derecho a <em>leer</em> no debería depender de la distancia</h2>
+      <p class="s-body" data-es="La comunidad de la Agrupación familiar 'Las Viñas del Sur' merece un espacio propio. Amestris no es solo una biblioteca — es un punto de encuentro, un centro educativo y una promesa de futuro para cada niño, joven, y adulto que vive aquí." data-en="The community of the 'Las Viñas del Sur' family group deserves a space of its own. Amestris isn't just a library — it's a meeting place, a cultural hub, and a promise of the future for every child and adult who lives here.">La comunidad de la Agrupación familiar 'Las Viñas del Sur' merece un espacio propio. Amestris no es solo una biblioteca — es un punto de encuentro, un centro educativo y una promesa de futuro para cada niño, joven, y adulto que vive aquí.</p>
+      <div class="mission-pillars">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div>
+            <div class="pillar-title" data-es="Acceso libre al conocimiento" data-en="Free access to knowledge">Acceso libre al conocimiento</div>
+            <div class="pillar-body" data-es="Libros, espacios de estudio y talleres abiertos para toda la comunidad sin costo." data-en="Books, learning spaces, and open workshops for the entire community at no cost.">Libros, espacios de estudio y talleres abiertos para toda la comunidad sin costo.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div>
+            <div class="pillar-title" data-es="Acercamiento de la información" data-en="Access to information">Acercamiento de la información</div>
+            <div class="pillar-body" data-es="Un espacio dentro de la comunidad, de libre acceso que permite la difusión de los valores eduacionales y de aprendizaje." data-en="A space within the community, with free access that allows for the preservation and dissemination of educational resources.">Un espacio dentro de la comunidad, de libre acceso que permite la difusión de los valores eduacionales y de aprendizaje.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div>
+            <div class="pillar-title" data-es="Espacio seguro para jóvenes" data-en="Safe space for youth">Espacio seguro para jóvenes</div>
+            <div class="pillar-body" data-es="Espacios de lectura, arte y tecnología para niños y adolescentes después del colegio." data-en="Reading, art, and technology spaces for children and teens after school.">Espacios de lectura, arte y tecnología para niños y adolescentes después del colegio.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="position:relative;z-index:2;">
+    <div class="s-label" data-es="Quiénes somos" data-en="Who we are">Quiénes somos</div>
+    <h2 class="s-title" data-es="Una idea que nació en <em>la comunidad</em>" data-en="An idea born from <em>the community</em>">Una idea que nació en <em>la comunidad</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-story">
+      <p data-es="Somos un grupo de <strong>vecinos, voluntarios y aliados</strong> unidos por una convicción: que ningún niño debería crecer sin acceso a libros, y que el conocimiento es el mejor punto de partida para transformar una comunidad." data-en="We are a group of <strong>neighbors, volunteers, and allies</strong> united by one conviction: that no child should grow up without access to books, and that knowledge is the best starting point for transforming a community.">Somos un grupo de <strong>vecinos, voluntarios y aliados</strong> unidos por una convicción: que ningún niño debería crecer sin acceso a libros, y que el conocimiento es el mejor punto de partida para transformar una comunidad.</p>
+      <p data-es="La Iniciativa Amestris nació en la Agrupación familiar 'Las Viñas del Sur' con la idea de crear un espacio que sea realmente de la comunidad — diseñado con ella, gestionado por ella, y construido gracias al apoyo de personas que creen en este proyecto desde cualquier parte del mundo." data-en="The Amestris Initiative was born in the 'Las Viñas del Sur' community with the idea of creating a space that truly belongs to the community — designed with it, managed by it, and built thanks to support from people who believe in this project from anywhere in the world.">La Iniciativa Amestris nació en la Agrupación familiar 'Las Viñas del Sur' con la idea de crear un espacio que sea realmente de la comunidad — diseñado con ella, gestionado por ella, y construido gracias al apoyo de personas que creen en este proyecto desde cualquier parte del mundo.</p>
+      <p data-es="No somos una gran organización. Somos personas que decidieron que <strong>esperar no era una opción</strong>." data-en="We are not a large organization. We are people who decided that <strong>waiting was not an option</strong>.">No somos una gran organización. Somos personas que decidieron que <strong>esperar no era una opción</strong>.</p>
+      <div class="about-team-strip">
+        <div class="about-avatars">
+          <div class="avatar av-1">M</div><div class="avatar av-2">J</div>
+          <div class="avatar av-3">L</div><div class="avatar av-4">R</div>
+        </div>
+        <div class="about-team-text">
+          <strong data-es="Equipo Amestris" data-en="Amestris team">Equipo Amestris</strong>
+          <span data-es="Vecinos, voluntarios y aliados que hacen posible este proyecto." data-en="Neighbors, volunteers, and allies who make this project possible.">Vecinos, voluntarios y aliados que hacen posible este proyecto.</span>
+        </div>
+        <a href="#contact" class="btn-ghost" style="font-size:.8rem;padding:.55rem 1.1rem;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2);" data-es="Únete" data-en="Join us">Únete</a>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-stat-row">
+        <div class="about-stat"><div class="about-stat-num">2024</div><div class="about-stat-label" data-es="Año de inicio" data-en="Year started">Año de inicio</div></div>
+        <div class="about-stat"><div class="about-stat-num">100%</div><div class="about-stat-label" data-es="Comunitario" data-en="Community-led">Comunitario</div></div>
+      </div>
+      <div class="about-values">
+        <div class="about-value"><div class="about-value-icon">📖</div><div><div class="about-value-title" data-es="Acceso universal y gratuito" data-en="Universal and free access">Acceso universal y gratuito</div><p class="about-value-body" data-es="La biblioteca siempre será gratuita y abierta para todos los miembros de la comunidad." data-en="The library will always be free and open to all community members.">La biblioteca siempre será gratuita y abierta para todos los miembros de la comunidad.</p></div></div>
+        <div class="about-value"><div class="about-value-icon">🤝</div><div><div class="about-value-title" data-es="Construida por la comunidad" data-en="Built by the community">Construida por la comunidad</div><p class="about-value-body" data-es="Cada decisión es tomada en conjunto. El nombre, el diseño y los programas los elige la comunidad." data-en="Every decision is made together. The name, design, and programs are chosen by the community.">Cada decisión es tomada en conjunto. El nombre, el diseño y los programas los elige la comunidad.</p></div></div>
+        <div class="about-value"><div class="about-value-icon">🔍</div><div><div class="about-value-title" data-es="Transparencia total" data-en="Full transparency">Transparencia total</div><p class="about-value-body" data-es="El 96% de cada donación va directamente al proyecto. Publicamos nuestras cuentas abiertamente." data-en="96% of every donation goes directly to the project. We publish our accounts openly.">El 96% de cada donación va directamente al proyecto. Publicamos nuestras cuentas abiertamente.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="ig-header">
+    <div>
+      <div class="s-label" data-es="Síguenos en Instagram" data-en="Follow us on Instagram">Síguenos en Instagram</div>
+      <h2 class="s-title" style="margin-bottom:.5rem;" data-es="El proyecto en <em>tiempo real</em>" data-en="The project in <em>real time</em>">El proyecto en <em>tiempo real</em></h2>
+      <a href="https://instagram.com/amestris_initiative" target="_blank" class="ig-handle">
+        <div class="ig-icon">📷</div>
+        <div><div class="ig-name">@amestris_initiative</div><div class="ig-sub" data-es="Ver perfil en Instagram →" data-en="View Instagram profile →">Ver perfil en Instagram →</div></div>
+      </a>
+    </div>
+    <a href="https://instagram.com/amestris_initiative" target="_blank" class="ig-follow-btn" data-es="Seguir en Instagram" data-en="Follow on Instagram">Seguir en Instagram</a>
+  </div>
+  <div class="ig-carousel" id="igCarousel">
+    <div class="ig-post"><div class="ig-post-img c1">A<div class="ig-post-overlay"><span data-es="Ver post" data-en="View post">Ver post</span></div></div><div class="ig-post-body"><div class="ig-post-meta"><span class="ig-post-likes">♥ 84 me gusta</span><span class="ig-post-date" data-es="hace 2 días" data-en="2 days ago">hace 2 días</span></div><div class="ig-post-caption" data-es="¡Los cimientos de Amestris están listos! 🏗️ Un momento histórico para Las Viñas del Sur." data-en="Amestris' foundations are ready! 🏗️ A historic moment for Las Viñas del Sur.">¡Los cimientos de Amestris están listos! 🏗️ Un momento histórico para Las Viñas del Sur.</div><div class="ig-post-tags">#Amestris #LasViñasDelSur</div></div></div>
+    <div class="ig-post"><div class="ig-post-img c3">📚<div class="ig-post-overlay"><span data-es="Ver post" data-en="View post">Ver post</span></div></div><div class="ig-post-body"><div class="ig-post-meta"><span class="ig-post-likes">♥ 121 me gusta</span><span class="ig-post-date" data-es="hace 1 semana" data-en="1 week ago">hace 1 semana</span></div><div class="ig-post-caption" data-es="600 libros llegaron a la comunidad gracias a universidades de Lima 📖✨ ¡Gracias a todos!" data-en="600 books arrived thanks to Lima universities 📖✨ Thank you all!">600 libros llegaron a la comunidad gracias a universidades de Lima 📖✨ ¡Gracias a todos!</div><div class="ig-post-tags">#Donación #Libros #Perú</div></div></div>
+    <div class="ig-post"><div class="ig-post-img c4">🌿<div class="ig-post-overlay"><span data-es="Ver post" data-en="View post">Ver post</span></div></div><div class="ig-post-body"><div class="ig-post-meta"><span class="ig-post-likes">♥ 96 me gusta</span><span class="ig-post-date" data-es="hace 2 semanas" data-en="2 weeks ago">hace 2 semanas</span></div><div class="ig-post-caption" data-es="140 vecinos eligieron juntos el diseño y el nombre de su biblioteca. Esto es comunidad 🤝" data-en="140 neighbors together chose the design and name of their library. This is community 🤝">140 vecinos eligieron juntos el diseño y el nombre de su biblioteca. Esto es comunidad 🤝</div><div class="ig-post-tags">#Comunidad #Participación</div></div></div>
+    <div class="ig-post"><div class="ig-post-img c2">✦<div class="ig-post-overlay"><span data-es="Ver post" data-en="View post">Ver post</span></div></div><div class="ig-post-body"><div class="ig-post-meta"><span class="ig-post-likes">♥ 73 me gusta</span><span class="ig-post-date" data-es="hace 3 semanas" data-en="3 weeks ago">hace 3 semanas</span></div><div class="ig-post-caption" data-es="Alcanzamos el 60% de nuestra meta de recaudación. ¡Gracias a más de 400 donantes de todo el mundo! 🌎" data-en="We reached 60% of our fundraising goal. Thank you to 400+ donors worldwide! 🌎">Alcanzamos el 60% de nuestra meta de recaudación. ¡Gracias a más de 400 donantes de todo el mundo! 🌎</div><div class="ig-post-tags">#Donaciones #Gracias</div></div></div>
+    <div class="ig-post"><div class="ig-post-img c5">📖<div class="ig-post-overlay"><span data-es="Ver post" data-en="View post">Ver post</span></div></div><div class="ig-post-body"><div class="ig-post-meta"><span class="ig-post-likes">♥ 58 me gusta</span><span class="ig-post-date" data-es="hace 1 mes" data-en="1 month ago">hace 1 mes</span></div><div class="ig-post-caption" data-es="30 jóvenes terminaron el primer club de lectura de Amestris. El saber ya está en marcha 📚🔥" data-en="30 youth completed Amestris' first reading club. Knowledge is on the move 📚🔥">30 jóvenes terminaron el primer club de lectura de Amestris. El saber ya está en marcha 📚🔥</div><div class="ig-post-tags">#ClubDeLectura #Jóvenes</div></div></div>
+  </div>
+  <div class="ig-controls">
+    <div class="ig-live-note"><div class="ig-live-dot"></div><span data-es="Conecta tu cuenta Business de IG para mostrar posts en tiempo real" data-en="Connect your IG Business account to show live posts">Conecta tu cuenta Business de IG para mostrar posts en tiempo real</span></div>
+    <div style="display:flex;align-items:center;gap:1.2rem;">
+      <div class="ig-dots" id="igDots"></div>
+      <div class="ig-arrows"><button class="ig-arrow" onclick="slideCarousel(-1)">←</button><button class="ig-arrow" onclick="slideCarousel(1)">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="donate-inner">
+    <div class="s-label" data-es="Haz tu parte" data-en="Do your part">Haz tu parte</div>
+    <h2 class="s-title" data-es="Cada donación pone un <em>libro</em><br>en manos de alguien que lo necesita" data-en="Every donation puts a <em>book</em><br>in the hands of someone who needs it">Cada donación pone un <em>libro</em><br>en manos de alguien que lo necesita</h2>
+    <div class="donate-grid">
+      <div class="donate-left">
+        <p data-es="Amestris se construye con el apoyo de personas como tú. Tu donación financia libros, infraestructura, talleres culturales y becas para que ningún niño quede sin acceso al saber." data-en="Amestris is built with the support of people like you. Your donation funds books, infrastructure, cultural workshops, and scholarships so no child is left without access to knowledge.">Amestris se construye con el apoyo de personas como tú. Tu donación financia libros, infraestructura, talleres culturales y becas para que ningún niño quede sin acceso al saber.</p>
+        <ul class="impact-list">
+          <li><div class="impact-icon">📖</div><span data-es="S/ 20 compra 2 libros para la colección infantil" data-en="S/ 20 buys 2 books for the children's collection">S/ 20 compra 2 libros para la colección infantil</span></li>
+          <li><div class="impact-icon">💡</div><span data-es="S/ 50 equipa un puesto de lectura por un mes" data-en="S/ 50 equips a reading station for a month">S/ 50 equipa un puesto de lectura por un mes</span></li>
+          <li><div class="impact-icon">🏗️</div><span data-es="S/ 100 financia un metro cuadrado de construcción" data-en="S/ 100 funds one square meter of construction">S/ 100 financia un metro cuadrado de construcción</span></li>
+          <li><div class="impact-icon">🎓</div><span data-es="S/ 250 beca a un joven por un semestre" data-en="S/ 250 scholarships a young person for a semester">S/ 250 beca a un joven por un semestre</span></li>
+        </ul>
+      </div>
+      <div class="donate-right">
+        <h3 data-es="Elige tu aporte" data-en="Choose your contribution">Elige tu aporte</h3>
+        <div class="amounts">
+          <button class="amt-btn" onclick="selectAmt(this,20)">S/ 20</button>
+          <button class="amt-btn active" onclick="selectAmt(this,50)">S/ 50</button>
+          <button class="amt-btn" onclick="selectAmt(this,100)">S/ 100</button>
+          <button class="amt-btn" onclick="selectAmt(this,250)">S/ 250</button>
+        </div>
+        <div class="donate-custom-row">
+          <span class="custom-label" data-es="Otro monto:" data-en="Other amount:">Otro monto:</span>
+          <input type="number" class="custom-input" id="customAmt" placeholder="S/ ..." />
+        </div>
+        <button class="btn-primary" style="width:100%;text-align:center;display:block;" onclick="handleDonate()" data-es="Donar ahora" data-en="Donate now">Donar ahora</button>
+        <div class="payment-note" data-es="Pago seguro · 96% va directo al proyecto" data-en="Secure payment · 96% goes directly to the project">Pago seguro · 96% va directo al proyecto</div>
+        <div class="methods">
+          <span class="method">💳 Tarjeta</span>
+          <span class="method">PayPal</span>
+          <span class="method">Yape</span>
+          <span class="method">Plin</span>
+          <span class="method">Transferencia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-label" data-es="Escríbenos" data-en="Write to us">Escríbenos</div>
+  <h2 class="s-title" data-es="¿Quieres ser parte de <em>Amestris</em>?" data-en="Want to be part of <em>Amestris</em>?">¿Quieres ser parte de <em>Amestris</em>?</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="s-body" style="margin-bottom:2rem;" data-es="Ya sea para donar libros, ser voluntario, hacer una alianza institucional o simplemente saber más — tu mensaje siempre es bienvenido." data-en="Whether to donate books, volunteer, form an institutional partnership, or just learn more — your message is always welcome.">Ya sea para donar libros, ser voluntario, hacer una alianza institucional o simplemente saber más — tu mensaje siempre es bienvenido.</p>
+      <div class="contact-detail-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-icon-label" data-es="Ubicación" data-en="Location">Ubicación</div><div class="contact-icon-val" data-es="[Nombre de comunidad], Perú" data-en="[Community name], Peru">[Nombre de comunidad], Perú</div></div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="contact-icon">✉️</div>
+        <div><div class="contact-icon-label">Email</div><div class="contact-icon-val">amestris0705@gmail.com</div></div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="contact-icon">📞</div>
+        <div><div class="contact-icon-label" data-es="Teléfono" data-en="Phone">Teléfono</div><div class="contact-icon-val">+51 1 234 5678</div></div>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="cf-row">
+        <input type="text" id="cf-name" placeholder="Nombre / Name" />
+        <input type="email" id="cf-email" placeholder="Email" />
+      </div>
+      <select id="cf-subject">
+        <option value="" data-es="¿Cómo quieres participar?" data-en="How do you want to participate?">¿Cómo quieres participar?</option>
+        <option value="donar" data-es="Donación económica" data-en="Financial donation">Donación económica</option>
+        <option value="libros" data-es="Donar libros" data-en="Donate books">Donar libros</option>
+        
+        <option value="alianza" data-es="Alianza institucional" data-en="Institutional partnership">Alianza institucional</option>
+        <option value="otro" data-es="Otro" data-en="Other">Otro</option>
+      </select>
+      <textarea id="cf-msg" placeholder="Mensaje / Message"></textarea>
+      <button class="btn-primary" style="width:fit-content;" onclick="handleContact()" data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Biblioteca <em>Amestris</em></div>
+      <p class="footer-tagline" data-es="Un proyecto de ONG Perú para llevar el conocimiento a quienes más lo necesitan. Construida por la comunidad, para la comunidad." data-en="A project by ONG Peru to bring knowledge to those who need it most. Built by the community, for the community.">Un proyecto de ONG Perú para llevar el conocimiento a quienes más lo necesitan. Construida por la comunidad, para la comunidad.</p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-es="Proyecto" data-en="Project">Proyecto</div>
+      <ul class="footer-links">
+        <li><a href="#mission" data-es="Nuestra misión" data-en="Our mission">Nuestra misión</a></li>
+        <li><a href="#updates" data-es="Avances" data-en="Updates">Avances</a></li>
+        <li><a href="#donate" data-es="Cómo donar" data-en="How to donate">Cómo donar</a></li>
+        <li><a href="#contact" data-es="Contactanos" data-en="Contact us">Contactanos</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-es="Legal" data-en="Legal">Legal</div>
+      <ul class="footer-links">
+        <li><a href="#" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></li>
+        <li><a href="#" data-es="Términos de uso" data-en="Terms of use">Términos de uso</a></li>
+        <li><a href="#" data-es="Transparencia" data-en="Transparency">Transparencia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-es="© 2025 Biblioteca Amestris · ONG Perú · Todos los derechos reservados" data-en="© 2025 Biblioteca Amestris · ONG Peru · All rights reserved">© 2025 Biblioteca Amestris · ONG Perú · Todos los derechos reservados</span>
+    <span data-es="Hecho con ♥ para la comunidad" data-en="Made with ♥ for the community">Hecho con ♥ para la comunidad</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='20px';cursor.style.height='20px';
+    cursor.style.background='var(--gold)';
+    ring.style.width='50px';ring.style.height='50px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='12px';cursor.style.height='12px';
+    cursor.style.background='var(--terra)';
+    ring.style.width='36px';ring.style.height='36px';
+  });
+});
+
+// LANG TOGGLE
+let lang='es';
+function toggleLang(){
+  lang=lang==='es'?'en':'es';
+  document.getElementById('langBtn').textContent=lang==='es'?'EN':'ES';
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-es]').forEach(el=>{
+    const t=el.getAttribute('data-'+lang);
+    if(t) el.innerHTML=t;
+  });
+  // update select options
+  document.querySelectorAll('select option[data-es]').forEach(opt=>{
+    const t=opt.getAttribute('data-'+lang);
+    if(t) opt.textContent=t;
+  });
+}
+
+// DONATE
+let selAmt=50;
+function selectAmt(btn,amt){
+  selAmt=amt;
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('customAmt').value='';
+}
+function handleDonate(){
+  const custom=document.getElementById('customAmt').value;
+  const amt=custom||selAmt;
+  alert(lang==='es'
+    ?`¡Gracias por apoyar a Amestris!\nSerás redirigido para completar tu donación de S/ ${amt}.\n\n(Conecta aquí tu pasarela de pago: Culqi, PayPal, Stripe, etc.)`
+    :`Thank you for supporting Amestris!\nYou'll be redirected to complete your donation of S/ ${amt}.\n\n(Connect your payment gateway here: Culqi, PayPal, Stripe, etc.)`);
+}
+
+// CONTACT
+function handleContact(){
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  if(!name||!email){
+    alert(lang==='es'?'Por favor completa tu nombre y email.':'Please fill in your name and email.');
+    return;
+  }
+  alert(lang==='es'
+    ?`¡Gracias, ${name}! Tu mensaje fue enviado. Te responderemos pronto.`
+    :`Thank you, ${name}! Your message was sent. We'll get back to you soon.`);
+}
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.pillar,.update-card,.number-item,.impact-list li').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+
+// IG CAROUSEL
+const carousel=document.getElementById('igCarousel');
+const igPosts=carousel.querySelectorAll('.ig-post');
+const dotsWrap=document.getElementById('igDots');
+const postWidth=272;
+let currentSlide=0;
+const totalSlides=()=>Math.max(1,igPosts.length-Math.floor(carousel.offsetWidth/postWidth)+1);
+function buildDots(){dotsWrap.innerHTML='';for(let i=0;i<totalSlides();i++){const d=document.createElement('button');d.className='ig-dot'+(i===currentSlide?' active':'');d.onclick=()=>goToSlide(i);dotsWrap.appendChild(d);}}
+function updateDots(){dotsWrap.querySelectorAll('.ig-dot').forEach((d,i)=>d.classList.toggle('active',i===currentSlide));}
+function goToSlide(n){currentSlide=Math.max(0,Math.min(n,totalSlides()-1));carousel.scrollTo({left:currentSlide*postWidth,behavior:'smooth'});updateDots();}
+function slideCarousel(dir){goToSlide(currentSlide+dir);}
+carousel.addEventListener('scroll',()=>{currentSlide=Math.round(carousel.scrollLeft/postWidth);updateDots();});
+let isDragging=false,startX=0,scrollStart=0;
+carousel.addEventListener('mousedown',e=>{isDragging=true;startX=e.pageX;scrollStart=carousel.scrollLeft;carousel.classList.add('grabbing');});
+document.addEventListener('mouseup',()=>{isDragging=false;carousel.classList.remove('grabbing');});
+document.addEventListener('mousemove',e=>{if(!isDragging)return;carousel.scrollLeft=scrollStart-(e.pageX-startX);});
+buildDots();
+window.addEventListener('resize',buildDots);
+/*
+  TO ACTIVATE LIVE IG FEED once you switch to Business/Creator:
+  1. Create a Facebook Developer app at developers.facebook.com
+  2. Add Instagram Basic Display API and get a long-lived access token
+  3. Uncomment and call loadIGFeed('YOUR_TOKEN_HERE')
+ 
+  async function loadIGFeed(token){
+    const r=await fetch(`https://graph.instagram.com/me/media?fields=id,caption,media_url,permalink,timestamp&access_token=${token}`);
+    const {data}=await r.json();
+    carousel.innerHTML=data.slice(0,8).map(p=>`
+      <div class="ig-post">
+        <a href="${p.permalink}" target="_blank" style="display:block;">
+          <div class="ig-post-img" style="background:url(${p.media_url}) center/cover;font-size:0;">
+            <div class="ig-post-overlay"><span>Ver post</span></div>
+          </div>
+        </a>
+        <div class="ig-post-body">
+          <div class="ig-post-meta">
+            <span class="ig-post-date">${new Date(p.timestamp).toLocaleDateString('es-PE',{day:'numeric',month:'short'})}</span>
+          </div>
+          <div class="ig-post-caption">${(p.caption||'').slice(0,100)}${(p.caption||'').length>100?'…':''}</div>
+        </div>
+      </div>`).join('');
+    buildDots();
+  }
+*/
+</script>
+</body>
+</html>
